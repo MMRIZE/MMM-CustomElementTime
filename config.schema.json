@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "locale": {
+      "type": "string",
+      "description": "Default BCP 47 locale for mm-time elements"
+    },
+    "customFormatter": {
+      "type": "object",
+      "description": "Named formatter callbacks applied to Intl format parts",
+      "additionalProperties": true
+    }
+  }
+}
