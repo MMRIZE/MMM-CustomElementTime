@@ -1,13 +1,13 @@
 # MMM-CustomElementTime
 > As always, the manual is longer than the codes. What's wrong with my modules.
 
-  - Author: Seongnoh Sean Yi <eouia0819@gmail.com> 
-    
+  - Author: Seongnoh Sean Yi <eouia0819@gmail.com>
+
     [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/Y8Y56IFLK)
   - Repository : https://github.com/MMRIZE/MMM-CustomElementTime
   - Version: 1.0.0 (2021-09-24)
 
-![image](https://raw.githubusercontent.com/MMRIZE/public_ext_storage/main/MMM-CustomElementTime/ce_sample3.png)
+![Example output of MMM-CustomElementTime](screenshot.png)
 
 ## Features summary
 You can get `<mm-time`> custom element (a.k.a. web components), which enables to display time with these features;
@@ -25,12 +25,9 @@ You can get `<mm-time`> custom element (a.k.a. web components), which enables to
 
 ## [TOC]
 - [I. Motivation & Concept](#4e4c6a9aa9e5467daebcaf87fdef95ba)
-- [II. Installation & Setup](#d6178e503e6ed6906904cffe2bfbeb2f)
-  - [Install](#349838fb1d851d3e2014b9fe39203275)
-  - [Upgrade your Electron to latest](#f09d24b60c9c98008b689cf708df36e9)
-  - [Config](#fa535ffb25e1fd20341652f9be21e06e)
-    - [Usual case;](#16710ad600c8f2d978ba394ceadb85dd)
-    - [For experts;](#71c4dabd9d1425d398665323a1da656b)
+- [Installation](#installation)
+- [Update](#update)
+- [Configuration](#configuration)
 - [III. **`<mm-time>`** spec](#a2b26c3b9eb7a30e228de187670a274e)
   - [General](#0db377921f4ce762c62526131097968f)
   - [Attributes & reflexed properties](#cd4182d7210da66deb2813c3381723a5)
@@ -76,47 +73,52 @@ For the developer; you can use this tag to reduce your code and not worry about 
 
 This module and custom tag `<mm-time>` is made with only pure Javascript. Without `momentJS` or something 3rd Party dependency, probably you can handle the time how to show, I hope. (But the calculation of time is a different perspective.)
 
-## <a id="d6178e503e6ed6906904cffe2bfbeb2f"></a>II. Installation & Setup
-### <a id="349838fb1d851d3e2014b9fe39203275"></a>Install
+## Installation
+
 ```sh
 cd ~/MagicMirror/modules
-git clone https://github.com/MMRIZE/MMM-CustomElementTime 
+git clone https://github.com/MMRIZE/MMM-CustomElementTime
 ```
 
-### <a id="f09d24b60c9c98008b689cf708df36e9"></a>Upgrade your Electron to latest
-It's better to upgrade your Electron dependency to use new features fully.
+## Update
+
 ```sh
-cd ~/MagicMirror
-npm install electron@latest --save-optional
+cd ~/MagicMirror/modules/MMM-CustomElementTime
+git pull
 ```
-You might need to upgrade/rebuild other 3rd party MM modules to obtain compatibility.
 
-In the case of `serveronly` mode, you may need a newer updated browser. (e.g. Chrome/Chromium > v92 - 2021 Jun.)
+Restart MagicMirror after updating the module.
 
-### <a id="fa535ffb25e1fd20341652f9be21e06e"></a>Config
-> This module doesn't have its own real estate in the MM screen. Don't set `position`.
-#### <a id="16710ad600c8f2d978ba394ceadb85dd"></a>Usual case;
+## Configuration
+
+> This module does not occupy a position on the screen. Do not set `position`.
+
+Add the module to `config/config.js`:
+
 ```js
 {
   module: 'MMM-CustomElementTime'
 },
 ```
-#### <a id="71c4dabd9d1425d398665323a1da656b"></a>For experts;
+
+Optional configuration:
+
 ```js
 {
   module: 'MMM-CustomElementTime',
   config: {
-    locale: 'de-DE', // By default, MM's global locale will be used unless this value exists.
+    locale: 'de-DE',
     customFormatter: {
       "myFormatter": (parts) => { ... },
     }
   }
 },
 ```
-- `locale` : Set default locale of `<mm-time>` tag.
-- `customFormatter` : Set custom formatters to customize output. 
 
-Then, put **`<mm-time>`** anywhere you want.
+- `locale`: Default locale for `<mm-time>`. The MagicMirror locale is used when this option is omitted.
+- `customFormatter`: Custom formatters for the displayed parts.
+
+Then use **`<mm-time>`** anywhere that HTML is rendered.
 
 ## <a id="a2b26c3b9eb7a30e228de187670a274e"></a>III. **`<mm-time>`** spec
 
@@ -127,9 +129,9 @@ Then, put **`<mm-time>`** anywhere you want.
   - so `<mm-time time="2021-12-25">2021-12-25</mm-time>` would be the safe fallback format.
   - Self-closing `<mm-time/>` format is not allowed by HTML custom element spec definition.
 - By default, `<mm-time>` has `inline-block` as CSS display property. You can override in your CSS definitions.
-- This tag's will be **refreshed** when; 
-  1) tag is connected to DOM, 
-  2) some core attribute('time', 'range', etc.) is changed, 
+- This tag's will be **refreshed** when;
+  1) tag is connected to DOM,
+  2) some core attribute('time', 'range', etc.) is changed,
   3) refreshing by `refresh` interval attribute.
   4) Forcely refreshed by `.update()` method.
 - JS DOM Manipulating also be possible.
@@ -162,7 +164,7 @@ console.log(mmtimeTag.getAttribute('time')) // => "1609459200000"
 
 You can redraw the tag periodically with this attribute.
 ```HTML
-<mm-time data-time-style="long" refresh="1000"></mm-time> // It will refresh the output per 1 sec. 
+<mm-time data-time-style="long" refresh="1000"></mm-time> // It will refresh the output per 1 sec.
 ```
 
 
@@ -174,9 +176,9 @@ If the `range` attribute is set, `relative` attribute will be ignored. (will be 
 ```HTML
 <mm-time time="2021-12-25 12:34:56"></mm-time>
 // By default, absolute format will be the output like "25/12/2021"
-<mm-time time="2021-12-25 12:34:56" relative></mm-time> 
+<mm-time time="2021-12-25 12:34:56" relative></mm-time>
 // relative format : "in 2 months"
-<mm-time time="2021-12-25 12:34:56" range="2021-12-31 11:59:59" relative></mm-time> 
+<mm-time time="2021-12-25 12:34:56" range="2021-12-31 11:59:59" relative></mm-time>
 // 'relative' attribute will be ignored and the output will be the range format
 ```
 
@@ -227,10 +229,10 @@ When this attribute set, the output will be the Range Format (Shared parts, and 
 
 This attribute enables locale-aware output. Locale format is [BCP 47](https://tools.ietf.org/rfc/bcp/bcp47.txt). (`"en"`, `"en-US"`, `"en-US-u-ca-buddhist"`, etc. But `"en_US"` is not valid.)
 ```HTML
-<mm-time></mm-time> 
+<mm-time></mm-time>
 // By default, MMM-CustomElementTime's config.locale or MM Global config.locale or system locale will be used.
 // If your default locale is `en-US`, this will show "9/24/2021"
-<mm-time locale="en-CA"></mm-time> 
+<mm-time locale="en-CA"></mm-time>
 // It will show AngloCanadian format; "2021-09-24"
 ```
 
@@ -264,7 +266,7 @@ With this attribute, you can disassemble the output text to contextual HTML part
   <mm-time data-time-style="medium" decouple></mm-time>
 </p>
 ```
-will seems having same screen output; 
+will seems having same screen output;
 ```
 9:20:31 PM
 9:20:31 PM
@@ -390,7 +392,7 @@ will show;
 <div class="article_pulished">
 Published <mm-time time="2021-09-24 12:34" data-numeric="auto" relative refresh="60000">at 24/09/21 12:34 PM</mm-time>
 </div>
-... 
+...
 ```
 will show like these by time passing without redrawing the moudle's output.
 ```
