@@ -1,6 +1,6 @@
 {
   "name": "mmm-customelementtime",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Reusable time display custom element for MagicMirror.",
   "main": "MMM-CustomElementTime.js",
   "type": "commonjs",
