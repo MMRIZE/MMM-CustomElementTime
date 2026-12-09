@@ -1,0 +1,32 @@
+{
+  "name": "mmm-customelementtime",
+  "version": "1.1.0",
+  "description": "Reusable time display custom element for MagicMirror.",
+  "main": "MMM-CustomElementTime.js",
+  "type": "commonjs",
+  "scripts": {
+    "lint": "eslint",
+    "lint:fix": "eslint --fix",
+    "test": "node --run lint"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MMRIZE/MMM-CustomElementTime.git"
+  },
+  "keywords": [
+    "MagicMirror",
+    "module",
+    "time"
+  ],
+  "author": "Seongnoh Sean Yi <eouia0819@gmail.com>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/MMRIZE/MMM-CustomElementTime/issues"
+  },
+  "homepage": "https://github.com/MMRIZE/MMM-CustomElementTime#readme",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0"
+  }
+}
