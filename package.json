@@ -5,6 +5,7 @@
   "main": "MMM-CustomElementTime.js",
   "type": "commonjs",
   "scripts": {
+    "demo": "cd ../../ && MM_CONFIG_FILE=modules/MMM-CustomElementTime/demo.config.js node --run start:dev",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
     "test": "node --run lint"
