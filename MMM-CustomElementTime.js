@@ -21,17 +21,17 @@ class Time extends HTMLElement {
       const _MS_PER_DAY = 1000 * 60 * 60 * 24
       const utc1 = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
       const utc2 = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
-    
+
       return (utc1 - utc2) / _MS_PER_DAY
     }
 
     const _monthDiff = (a, b) => {
-      return b.getMonth() - a.getMonth() + 
+      return b.getMonth() - a.getMonth() +
       (12 * (b.getFullYear() - a.getFullYear()))
     }
 
     let ms = toTime.getTime() - fromTime.getTime()
-  
+
     const second = _r(ms / 1000)
     const minute = _r(ms / (1000 * 60))
     const hour =  _r(ms / (1000 * 60 * 60))
@@ -40,7 +40,7 @@ class Time extends HTMLElement {
     const month =  _monthDiff(fromTime, toTime)
     const quarter =  _r( month / 3 )
     const year =  _r(month / 12)
-  
+
     const seconds = second
     const minutes = minute
     const hours = hour
@@ -86,7 +86,7 @@ class Time extends HTMLElement {
     return ['time', 'range', 'refresh', 'decouple', 'relative', 'relative-unit', 'relative-reverse', 'formatter']
   }
 
-  attributeChangedCallback(attrName, oldValue, newValue) {
+  attributeChangedCallback(attrName) {
     if (attrName === 'time') {
       this.#passed = false
     }
@@ -168,7 +168,7 @@ class Time extends HTMLElement {
   }
 
   set relativeReverse(v) {
-    if (v) { 
+    if (v) {
       this.setAttribute('relative-reverse', '')
     } else {
       this.removeAttribute('relative-reverse')
@@ -180,7 +180,7 @@ class Time extends HTMLElement {
   }
 
   set relativeQuarter(v) {
-    if (v) { 
+    if (v) {
       this.setAttribute('relative-quarter', '')
     } else {
       this.removeAttribute('relative-quarter')
@@ -192,7 +192,7 @@ class Time extends HTMLElement {
   }
 
   set decouple (v) {
-    if (v) { 
+    if (v) {
       this.setAttribute('decouple', '')
     } else {
       this.removeAttribute('decouple')
@@ -217,7 +217,7 @@ class Time extends HTMLElement {
 
   set onUpdated(func) {
     if (typeof func === 'function') this.#onUpdated = func
-  } 
+  }
 
   get onUpdated() {
     return this.#onUpdated
@@ -249,13 +249,13 @@ class Time extends HTMLElement {
 
     this.#setTargetTime()
 
-    let result = []
+    let result
     let refresh = this.getAttribute('refresh') || 0
 
     let locale = this.getAttribute('locale') || this.#locale|| null
     try {
       locale = Intl.getCanonicalLocales(locale)?.[0] || 'default'
-    } catch (err) {
+    } catch {
       Log.warn(`Invalid locale '${locale}' in '${this.outerHTML}'`)
       locale = 'default'
     }
@@ -268,7 +268,7 @@ class Time extends HTMLElement {
 
     let range = this.#getDateObject(this.getAttribute('range'))
     let relative = this.hasAttribute('relative') && !range
-  
+
     if (relative) {
       const units = [
         'second', 'seconds', 'minute', 'minutes', 'hour', 'hours', 'day', 'days',
@@ -300,12 +300,12 @@ class Time extends HTMLElement {
           }
         }
       }
-      
+
       result = new Intl.RelativeTimeFormat(locale, options).formatToParts(diff[unit], unit)
     } else {
       let format = new Intl.DateTimeFormat(locale, options)
       result = (!range) ? format.formatToParts(this.#targetTime) : format.formatRangeToParts(this.#targetTime, range)
-    } 
+    }
 
     let formatters = (this.getAttribute('formatter')) ? this.getAttribute('formatter').replace(/\s/g, ',').split(',') : []
     for (let formatter of formatters) {
@@ -326,7 +326,7 @@ class Time extends HTMLElement {
     if (
       this.hasAttribute('padzero')
       && this.getAttribute('padzero') !== 'none'
-      && (!isNaN(result) && +result < 100)  
+      && (!isNaN(result) && +result < 100)
     ) result = String(result).padStart(2, '0')
     */
 
@@ -334,7 +334,7 @@ class Time extends HTMLElement {
 
     const eventDetails = {
       detail: {
-        displayed: this.innerHTML, 
+        displayed: this.innerHTML,
         time: new Date(this.#targetTime)
       }
     }
@@ -342,7 +342,7 @@ class Time extends HTMLElement {
     var updateEvent = new CustomEvent('updated', eventDetails)
     this.dispatchEvent(updateEvent)
     if (typeof this.#onUpdated === 'function') this.#onUpdated(updateEvent)
-    
+
     if (this.#passed && this.#targetTime.getTime() > now.getTime()) {
       this.#passed = false
     }
